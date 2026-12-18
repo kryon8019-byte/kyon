@@ -1,155 +1,379 @@
 
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Benim Hikayem</title>
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Kyon - Yazılım, teknoloji, siber güvenlik ve Minecraft dünyam.">
+<title>Kyon | Personal Space</title>
+
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 html { scroll-behavior: smooth; }
+
 body {
-  background: #080808;
-  color: white;
+  background: #080b09;
+  color: #f2f5f2;
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
+
+:root {
+  --green: #39ff88;
+  --muted: #929b94;
+  --panel: #101612;
+}
+
 header {
-  padding: 25px 8%;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 22px 9%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #222;
+  background: rgba(8,11,9,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #1b2920;
 }
-.logo { font-size: 24px; font-weight: bold; }
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--green);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
 nav a {
-  color: #aaa;
   text-decoration: none;
-  margin-left: 22px;
-  font-size: 14px;
+  color: #c1c9c3;
+  font-size: 13px;
+  transition: .3s;
 }
-nav a:hover { color: white; }
+
+nav a:hover { color: var(--green); }
+
 .hero {
-  min-height: 85vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 80px 12%;
-  background: radial-gradient(ellipse at 80% 50%, #202020, #080808 65%);
+  padding: 150px 12% 100px;
+  background:
+    radial-gradient(ellipse at 80% 45%, #153322 0%, transparent 42%),
+    #080b09;
 }
-.hero p {
-  color: #aaa;
-  letter-spacing: 4px;
-  margin-bottom: 25px;
+
+.status {
+  color: var(--green);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
 }
+
 .hero h1 {
-  font-size: clamp(45px, 8vw, 95px);
-  line-height: 1.05;
-  max-width: 850px;
+  font-size: clamp(65px, 12vw, 125px);
+  letter-spacing: -5px;
+  line-height: .95;
 }
-.hero h1 span { color: #888; }
-.hero .desc {
-  color: #aaa;
+
+.hero h1 span { color: var(--green); }
+
+.hero h2 {
   margin-top: 25px;
-  letter-spacing: 0;
-  line-height: 1.8;
-  max-width: 550px;
+  font-size: 20px;
+  font-weight: normal;
+  color: #b7c1ba;
 }
+
+.hero p {
+  margin-top: 22px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-width: 560px;
+}
+
 .btn {
   display: inline-block;
-  margin-top: 30px;
+  margin-top: 35px;
   padding: 15px 25px;
-  border: 1px solid #777;
-  color: white;
+  border: 1px solid var(--green);
+  color: var(--green);
   text-decoration: none;
   width: fit-content;
+  transition: .3s;
 }
+
+.btn:hover {
+  background: var(--green);
+  color: #080b09;
+}
+
 section {
-  padding: 100px 12%;
-  border-top: 1px solid #222;
+  padding: 110px 12%;
+  border-top: 1px solid #1c2920;
 }
-.tag {
-  color: #888;
-  letter-spacing: 3px;
+
+.label {
+  color: var(--green);
   font-size: 12px;
+  letter-spacing: 4px;
 }
+
 section h2 {
-  font-size: 38px;
-  margin: 20px 0;
+  font-size: 42px;
+  margin: 22px 0;
 }
-section .content {
-  color: #aaa;
+
+.description {
+  color: var(--muted);
   line-height: 2;
   max-width: 700px;
 }
-footer {
-  padding: 35px;
-  text-align: center;
-  color: #666;
-  border-top: 1px solid #222;
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  margin-top: 40px;
 }
-@media(max-width:700px) {
-  header { flex-direction: column; gap: 20px; }
-  nav a { margin: 0 7px; font-size: 12px; }
-  section { padding: 75px 8%; }
-  .hero { padding: 70px 8%; }
+
+.card {
+  padding: 30px;
+  background: var(--panel);
+  border: 1px solid #223329;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--green);
+}
+
+.card .symbol {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin-bottom: 14px;
+  color: var(--green);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.favorite {
+  margin-top: 25px;
+  padding: 22px;
+  border-left: 3px solid var(--green);
+  background: #101712;
+  color: #c2ccc5;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 45px 15px;
+  text-align: center;
+  border-top: 1px solid #1c2920;
+  color: #77827a;
+  line-height: 2;
+}
+
+footer span { color: var(--green); }
+
+@media(max-width:650px) {
+  header {
+    padding: 18px 5%;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav { gap: 15px; }
+  nav a { font-size: 11px; }
+  .hero { padding: 160px 8% 90px; }
+  .hero h1 { letter-spacing: -3px; }
+  section { padding: 85px 8%; }
+  section h2 { font-size: 34px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">MY STORY.</div>
+  <div class="logo">KYON.</div>
+
   <nav>
     <a href="#about">Hakkımda</a>
-    <a href="#history">Geçmişim</a>
-    <a href="#goals">Hedeflerim</a>
+    <a href="#skills">Yeteneklerim</a>
+    <a href="#interests">İlgi Alanlarım</a>
+    <a href="#favorites">Favorilerim</a>
   </nav>
 </header>
 
+<main>
+
 <div class="hero">
-  <p>BU BENİM HİKAYEM</p>
-  <h1>Her insanın<br>bir <span>hikayesi</span> var.</h1>
-  <p class="desc">
-    Burası benim dünyam. Geçmişim, yaşadıklarım,
-    hedeflerim ve geleceğe dair hayallerim.
+  <div class="status">● SYSTEM ONLINE — WELCOME</div>
+
+  <h1>HELLO,<br>I'M <span>KYON.</span></h1>
+
+  <h2>Developer. Technology Enthusiast. Ethical Hacker.</h2>
+
+  <p>
+    Teknolojiye tutkuyla bağlı, sürekli öğrenen,
+    kodlamayı seven ve siber güvenlik dünyasına
+    ilgi duyan biriyim.
+    Burası benim dijital dünyam.
   </p>
-  <a href="#about" class="btn">Hikayemi keşfet →</a>
+
+  <a href="#about" class="btn">BENİ KEŞFET →</a>
 </div>
 
 <section id="about">
-  <div class="tag">01 — HAKKIMDA</div>
-  <h2>Ben Kimim?</h2>
-  <div class="content">
-    Merhaba! Ben [İSMİN].
-    Bu bölümde kendimi, karakterimi ve beni ben yapan
-    özellikleri anlatacağım.
+  <div class="label">01 — WHO AM I?</div>
+  <h2>Ben Kyon.</h2>
+
+  <div class="description">
+    17 yaşındayım. Kendimi yazılım geliştirme ve
+    beyaz şapkalı siber güvenlik alanlarında
+    geliştirmeyi seviyorum.
+
+    <br><br>
+
+    Benim için teknoloji sadece bir ilgi alanı değil;
+    öğrenmenin, üretmenin ve kendimi geliştirmenin
+    bir yolu.
+    
+    <br><br>
+
+    Her gün yeni şeyler öğrenmek ve daha iyisini
+    ortaya çıkarmak için çalışıyorum.
   </div>
 </section>
 
-<section id="history">
-  <div class="tag">02 — GEÇMİŞİM</div>
-  <h2>Benim Hikayem</h2>
-  <div class="content">
-    Hayatımın başlangıcından bugüne kadar yaşadıklarım,
-    öğrendiklerim ve unutamadığım anılarım burada olacak.
+<section id="skills">
+  <div class="label">02 — MY WORLD</div>
+  <h2>İlgi Alanlarım.</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="symbol">⌨️</div>
+      <h3>Programming</h3>
+      <p>
+        Kod yazmayı, yeni projeler üretmeyi ve
+        yazılım dünyasını keşfetmeyi seviyorum.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🛡️</div>
+      <h3>Ethical Hacking</h3>
+      <p>
+        Siber güvenlik, sistemlerin korunması
+        ve güvenlik açıklarının izinli
+        ortamlarda araştırılması ilgimi çekiyor.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💻</div>
+      <h3>Technology</h3>
+      <p>
+        Bilgisayarlar, dijital sistemler,
+        teknoloji ve yeni gelişmeler
+        her zaman ilgimi çekiyor.
+      </p>
+    </div>
+
   </div>
 </section>
 
-<section id="goals">
-  <div class="tag">03 — GELECEĞİM</div>
-  <h2>Hedeflerim</h2>
-  <div class="content">
-    Henüz gerçekleştirmediğim hayallerim ve ulaşmak
-    istediğim hedeflerim...
+<section id="interests">
+  <div class="label">03 — MY PASSION</div>
+  <h2>Minecraft Dünyam.</h2>
+
+  <div class="description">
+    Minecraft benim için sıradan bir oyun değil.
+    Yaratıcılığı, keşfetmeyi ve farklı dünyalarda
+    vakit geçirmeyi seviyorum.
+  </div>
+
+  <div class="favorite">
+    <strong>HORIZONNETWORK</strong><br>
+    Minecraft dünyasında özel ilgi duyduğum
+    sunuculardan biri. HorizonNetwork'e
+    büyük bir ilgim var.
   </div>
 </section>
+
+<section id="favorites">
+  <div class="label">04 — INSPIRATION</div>
+  <h2>Sevdiğim İsimler.</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="symbol">🎬</div>
+      <h3>RRane</h3>
+      <p>Mert Yılmaz. Sevdiğim isimlerden biri.</p>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🎵</div>
+      <h3>Ahmet Kaya</h3>
+      <p>Müziğini ve eserlerini sevdiğim sanatçı.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="future">
+  <div class="label">05 — THE FUTURE</div>
+  <h2>Hikâyem Devam Ediyor.</h2>
+
+  <div class="description">
+    Öğrenmeye, üretmeye ve kendimi geliştirmeye
+    devam ediyorum.
+
+    <br><br>
+
+    Bu sadece başlangıç.
+    Gelecekte neler başaracağımı zaman gösterecek.
+  </div>
+</section>
+
+</main>
 
 <footer>
-  © 2026 — Benim Hikayem. Tüm hakları saklıdır.
+  <span>KYON.</span> — Personal Website<br>
+  Built with passion & code.<br>
+  © 2026 Kyon
 </footer>
 
 </body>
