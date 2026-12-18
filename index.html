@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benim Hikayem</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+.logo { font-size: 24px; font-weight: bold; }
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+nav a:hover { color: white; }
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 12%;
+  background: radial-gradient(ellipse at 80% 50%, #202020, #080808 65%);
+}
+.hero p {
+  color: #aaa;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+.hero h1 {
+  font-size: clamp(45px, 8vw, 95px);
+  line-height: 1.05;
+  max-width: 850px;
+}
+.hero h1 span { color: #888; }
+.hero .desc {
+  color: #aaa;
+  margin-top: 25px;
+  letter-spacing: 0;
+  line-height: 1.8;
+  max-width: 550px;
+}
+.btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 25px;
+  border: 1px solid #777;
+  color: white;
+  text-decoration: none;
+  width: fit-content;
+}
+section {
+  padding: 100px 12%;
+  border-top: 1px solid #222;
+}
+.tag {
+  color: #888;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+section h2 {
+  font-size: 38px;
+  margin: 20px 0;
+}
+section .content {
+  color: #aaa;
+  line-height: 2;
+  max-width: 700px;
+}
+footer {
+  padding: 35px;
+  text-align: center;
+  color: #666;
+  border-top: 1px solid #222;
+}
+@media(max-width:700px) {
+  header { flex-direction: column; gap: 20px; }
+  nav a { margin: 0 7px; font-size: 12px; }
+  section { padding: 75px 8%; }
+  .hero { padding: 70px 8%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MY STORY.</div>
+  <nav>
+    <a href="#about">Hakkımda</a>
+    <a href="#history">Geçmişim</a>
+    <a href="#goals">Hedeflerim</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <p>BU BENİM HİKAYEM</p>
+  <h1>Her insanın<br>bir <span>hikayesi</span> var.</h1>
+  <p class="desc">
+    Burası benim dünyam. Geçmişim, yaşadıklarım,
+    hedeflerim ve geleceğe dair hayallerim.
+  </p>
+  <a href="#about" class="btn">Hikayemi keşfet →</a>
+</div>
+
+<section id="about">
+  <div class="tag">01 — HAKKIMDA</div>
+  <h2>Ben Kimim?</h2>
+  <div class="content">
+    Merhaba! Ben [İSMİN].
+    Bu bölümde kendimi, karakterimi ve beni ben yapan
+    özellikleri anlatacağım.
+  </div>
+</section>
+
+<section id="history">
+  <div class="tag">02 — GEÇMİŞİM</div>
+  <h2>Benim Hikayem</h2>
+  <div class="content">
+    Hayatımın başlangıcından bugüne kadar yaşadıklarım,
+    öğrendiklerim ve unutamadığım anılarım burada olacak.
+  </div>
+</section>
+
+<section id="goals">
+  <div class="tag">03 — GELECEĞİM</div>
+  <h2>Hedeflerim</h2>
+  <div class="content">
+    Henüz gerçekleştirmediğim hayallerim ve ulaşmak
+    istediğim hedeflerim...
+  </div>
+</section>
+
+<footer>
+  © 2026 — Benim Hikayem. Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
